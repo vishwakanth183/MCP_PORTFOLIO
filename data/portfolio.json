@@ -61,7 +61,7 @@
       "responsibilities": [],
       "technologies": ["React", "Next.js", "Node.js", "Nest.js"],
       "achievements": [
-        "Platform serves 300,000+ registered customers across 40+ outlets"
+        "Platform serves 300K+ registered customers across 40+ outlets"
       ],
       "positions": [
         {
@@ -71,8 +71,8 @@
           "end_date": "Present",
           "summary": "Loyalty module for the outlets' customers, built end to end from scratch.",
           "responsibilities": [
-            "Led a 2-person team; built the Next.js merchant portal and the whole Nest.js backend. Teammates built the customer website and the merchant and customer mobile parts.",
-            "Coordinated system design with infra and planned the phased production release with an action plan."
+            "Led a 2-person team; built the entire Nest.js backend and the Next.js merchant portal.",
+            "Coordinated the system design with infra and planned the phased production release."
           ],
           "technologies": ["Next.js", "Nest.js", "Node.js"],
           "achievements": []
@@ -203,7 +203,7 @@
     {
       "name": "Loyalty, Event Orders and UrbanPiper integration",
       "company": "NerdyLabs Pvt Ltd",
-      "description": "Loyalty and ordering features on a platform serving 300,000+ registered customers across 40+ outlets: Loyalty built end to end, Event Orders shipped as sole developer, UrbanPiper integration co-owned.",
+      "description": "Loyalty and ordering features on a platform serving 300K+ registered customers across 40+ outlets: Loyalty built end to end, Event Orders shipped as sole developer, UrbanPiper integration co-owned.",
       "role": "Full Stack Developer",
       "start_date": "2026-03-09",
       "end_date": "Present",
