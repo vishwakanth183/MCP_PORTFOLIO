@@ -1,20 +1,20 @@
-import { cache, Suspense } from "react";
 import CertificationsScroller from "@/components/CertificationsScroller";
 import Chat from "@/components/Chat";
 import CodingAvatar from "@/components/CodingAvatar";
 import ContactForm from "@/components/ContactForm";
+import McpStatus from "@/components/McpStatus";
 import Nav from "@/components/Nav";
 import RoleRotator from "@/components/RoleRotator";
 import ScrollReveal from "@/components/ScrollReveal";
-import { HeroSkeleton, SectionsSkeleton } from "@/components/Skeletons";
 import SkillsSection from "@/components/SkillsSection";
-import {
-  getPortfolio,
-  type Experience,
-  type Project,
-  type PortfolioData,
-} from "@/lib/api";
+import { type Experience, type Project, type PortfolioData } from "@/lib/api";
+import { loadPortfolio } from "@/lib/portfolio";
 import { reveal } from "@/lib/reveal";
+
+// Statically generated and refreshed in the background at most hourly, so
+// every visitor gets cached HTML instantly — a cold MCP backend never sits
+// between a recruiter and the page. See lib/portfolio.ts for the fallback.
+export const revalidate = 3600;
 
 // Data stores dates as ISO (full "YYYY-MM-DD", partial "YYYY-MM", or just
 // "YYYY") plus the literal string "Present". Render each with only as much
@@ -251,32 +251,7 @@ function ProjectCard({
   );
 }
 
-// One fetch per request, shared by every streamed section below (React's
-// cache dedupes it). A failure resolves to null instead of throwing so each
-// section can degrade on its own rather than taking down the whole page.
-const loadPortfolio = cache(async (): Promise<PortfolioData | null> => {
-  try {
-    return await getPortfolio();
-  } catch {
-    return null;
-  }
-});
-
-async function HeroContent() {
-  const data = await loadPortfolio();
-  if (!data) {
-    return (
-      <div className="flex flex-col items-center gap-4">
-        <div className="avatar-float">
-          <CodingAvatar className="avatar-ring h-36 w-36 sm:h-40 sm:w-40" />
-        </div>
-        <p className="max-w-md text-sm text-red-600">
-          Couldn&apos;t load the portfolio details right now. Please refresh in
-          a moment.
-        </p>
-      </div>
-    );
-  }
+function HeroContent({ data }: { data: PortfolioData }) {
 
   const { profile, experience, target_roles } = data;
   const latestRole = experience[0];
@@ -351,10 +326,7 @@ async function HeroContent() {
   );
 }
 
-async function MainSections() {
-  const data = await loadPortfolio();
-  if (!data) return null;
-
+function MainSections({ data }: { data: PortfolioData }) {
   const { skills, system_design, experience, projects, certifications } = data;
   const professionalProjects = projects.filter(
     (p) => p.company !== "Personal Project"
@@ -439,19 +411,7 @@ async function MainSections() {
   );
 }
 
-async function ChatHeading() {
-  const data = await loadPortfolio();
-  return (
-    <SectionHeading
-      eyebrow="MCP-powered"
-      title={data ? `Ask about ${data.profile.name}` : "Ask my AI assistant"}
-    />
-  );
-}
-
-async function FooterLinks() {
-  const data = await loadPortfolio();
-  if (!data) return null;
+function FooterLinks({ data }: { data: PortfolioData }) {
   const { profile, target_roles } = data;
 
   return (
@@ -488,22 +448,13 @@ async function FooterLinks() {
   );
 }
 
-async function FooterCopyright() {
+// Everything renders from data resolved at build/revalidation time (live MCP
+// resources, or the bundled snapshot if the backend is asleep), so there is
+// no request-time wait. The only live dependency is the chat, and McpStatus
+// wakes the backend as soon as the page opens so it's ready by first question.
+export default async function Home() {
   const data = await loadPortfolio();
-  const year = new Date().getFullYear();
-  return (
-    <p className="mt-6 text-xs text-[var(--muted)]">
-      © {year}
-      {data ? ` ${data.profile.name}` : ""}. Built with Next.js, FastAPI and
-      MCP.
-    </p>
-  );
-}
 
-// The page shell (nav, hero frame, chat, contact form) renders immediately;
-// everything that needs MCP data streams in behind its own <Suspense>, so a
-// slow backend (e.g. a free-tier cold start) shows skeletons, not a blank page.
-export default function Home() {
   return (
     <div className="flex flex-1 flex-col bg-[var(--background)]">
       <Nav initials="VK" />
@@ -516,16 +467,12 @@ export default function Home() {
         <div className="glow-orb -left-20 top-10 h-72 w-72 bg-[var(--accent-via)] lg:left-[10%]" />
         <div className="glow-orb orb-alt -right-16 top-40 h-72 w-72 bg-[#a3e635] lg:right-[10%]" />
 
-        <Suspense fallback={<HeroSkeleton />}>
-          <HeroContent />
-        </Suspense>
+        <HeroContent data={data} />
       </section>
 
       <div className="mx-auto grid w-full max-w-6xl gap-x-10 px-6 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className="flex min-w-0 flex-col">
-          <Suspense fallback={<SectionsSkeleton />}>
-            <MainSections />
-          </Suspense>
+          <MainSections data={data} />
         </div>
 
         {/* Chat — sticky alongside the content on large screens. Capped to
@@ -535,24 +482,17 @@ export default function Home() {
             ::-webkit-scrollbar-button the way the main page scrollbar does.
             The visible, arrow-free scroll affordance is the chat message
             list itself (Chat.tsx), which is what actually grows over time —
-            this outer cap should rarely engage at all with tighter padding.
-            The chat itself is outside every Suspense boundary, so it's
-            usable while the portfolio sections are still loading. */}
+            this outer cap should rarely engage at all with tighter padding. */}
         <aside
           id="chat"
           className="thin-scrollbar min-w-0 overscroll-contain py-8 lg:sticky lg:top-24 lg:h-fit lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:py-8"
         >
           <div className="flex flex-col gap-4">
-            <Suspense
-              fallback={
-                <SectionHeading
-                  eyebrow="MCP-powered"
-                  title="Ask my AI assistant"
-                />
-              }
-            >
-              <ChatHeading />
-            </Suspense>
+            <SectionHeading
+              eyebrow="MCP-powered"
+              title={`Ask about ${data.profile.name}`}
+            />
+            <McpStatus />
             <div {...reveal()}>
               <Chat />
             </div>
@@ -567,15 +507,14 @@ export default function Home() {
       >
         <div {...reveal()} className="mx-auto flex max-w-2xl flex-col items-center gap-4">
           <h2 className="text-2xl font-bold">Let&apos;s connect</h2>
-          <Suspense fallback={null}>
-            <FooterLinks />
-          </Suspense>
+          <FooterLinks data={data} />
 
           <ContactForm />
 
-          <Suspense fallback={null}>
-            <FooterCopyright />
-          </Suspense>
+          <p className="mt-6 text-xs text-[var(--muted)]">
+            © {new Date().getFullYear()} {data.profile.name}. Built with
+            Next.js, FastAPI and MCP.
+          </p>
         </div>
       </footer>
 

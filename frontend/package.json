@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "predev": "node scripts/sync-portfolio.mjs",
+    "prebuild": "node scripts/sync-portfolio.mjs"
   },
   "dependencies": {
     "next": "16.3.3",

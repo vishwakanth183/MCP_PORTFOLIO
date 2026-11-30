@@ -184,32 +184,6 @@ body {
   transform: none;
 }
 
-/* Loading placeholders while MCP data streams in. */
-@keyframes shimmer {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -100% 0;
-  }
-}
-
-.skeleton {
-  background-image: linear-gradient(
-    90deg,
-    var(--mint) 0%,
-    #f8fffb 50%,
-    var(--mint) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
-}
-
-/* Appears only if the skeleton is still up after a few seconds. */
-.slow-notice {
-  animation: fade-up 0.5s ease-out 3.5s both;
-}
-
 .msg-enter {
   animation: fade-up 0.35s ease-out both;
 }

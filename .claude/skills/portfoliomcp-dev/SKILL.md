@@ -189,31 +189,30 @@ minutes — this happened once already during initial development.
     caller to parse as JSON. If unifying them later, verify both call sites
     (`/api/chat` and `research_agent.py`/`content_agent.py`) still behave
     identically for thought_signature replay and tool-result formatting.
-15. **The home page streams; MCP data never blocks first paint.**
-    `frontend/src/app/page.tsx` renders the shell (nav, hero frame, chat,
-    contact form) immediately and each data section awaits a shared
-    `React.cache`d `loadPortfolio()` behind its own `<Suspense>` (skeletons
-    in `components/Skeletons.tsx`). Two traps hit while building it:
-    (a) React does **not hydrate a Suspense fallback** while its server
-    content is still pending, so client hooks inside a fallback never run —
-    the "waking up the server" notice is CSS-delayed (`.slow-notice`), not a
-    `useEffect` timer. (b) Streamed sections can land in the DOM before React
-    hydrates them, so `ScrollReveal` watches for them with a
-    MutationObserver, and reveal targets use `{...reveal(delay)}` from
-    `lib/reveal.ts` (server-rendered delay + `suppressHydrationWarning`)
-    instead of having JS write attributes — otherwise hydration mismatches.
-    To test a slow backend, put a delaying proxy on :8000 in front of a
-    backend on :8001. Also note: when the Browser pane is hidden its tabs are
-    background pages and may not paint at all — check
-    `performance.getEntriesByType('paint')` or the raw HTML stream before
-    concluding a skeleton "doesn't render".
+15. **The home page is static (ISR); the backend is never on the request
+    path.** Streaming with skeletons still meant a 15-30s Render cold start
+    before any content showed, so `frontend/src/app/page.tsx` is now
+    prerendered (`export const revalidate = 3600`) from `loadPortfolio()` in
+    `lib/portfolio.ts`: it tries `GET /api/portfolio` with a 5s timeout and
+    otherwise falls back to `src/data/portfolio.snapshot.json`, a copy of
+    `data/portfolio.json` made by `scripts/sync-portfolio.mjs` (runs as
+    `predev`/`prebuild`; the snapshot is committed in case the build can't see
+    the repo root). The snapshot path re-implements `total_experience_years` /
+    `{years}` from `server/portfolio_data.py`; keep the two in sync if that
+    logic changes. `components/McpStatus.tsx` pings `/api/health` on load to
+    wake the backend for the chat and shows waking/live/offline. Still true:
+    reveal targets use `{...reveal(delay)}` from `lib/reveal.ts`
+    (server-rendered delay + `suppressHydrationWarning`) to avoid hydration
+    mismatches. `next dev` always renders on demand, so test the static
+    behaviour with `next build` + the `frontend-prod` launch config (:3001).
 
 ## Editing `data/portfolio.json`
 
 This is the single source of truth — the MCP resources, the tools, and the
-frontend's static sections all read from it (the frontend never gets its own
-copy; it calls `GET /api/portfolio`, which reads the MCP `portfolio://`
-resources). Never invent candidate facts (employers, dates, skills,
+frontend's static sections all read from it (the frontend renders from
+`GET /api/portfolio`, which reads the MCP `portfolio://` resources, and falls
+back to a build-time snapshot of this same file. Don't edit the snapshot by
+hand; `npm run dev`/`build` re-syncs it). Never invent candidate facts (employers, dates, skills,
 achievements) to fill a gap — ask the user, or leave the field empty per the
 existing schema. See [docs/MCP.md](../../../docs/MCP.md) for what each
 resource/tool exposes from this file.

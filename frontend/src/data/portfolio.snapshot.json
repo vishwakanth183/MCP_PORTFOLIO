@@ -1,0 +1,401 @@
+{
+  "profile": {
+    "name": "Vishwakanth S",
+    "headline": "Software Engineer (Full Stack) | React, Next.js, React Native, Node.js, Nest.js | AWS & GCP | Applied AI (MCP, LLMs)",
+    "summary": "Full-stack developer with {years}+ years of experience building web and mobile products across React, React Native, Next.js, Nest.js and Node.js, with strong SQL/NoSQL data modeling, cloud deployment on GCP and AWS, and applied AI fluency including Model Context Protocol (MCP) systems.",
+    "location": "Chennai, India",
+    "career_start_date": "2021-07-18",
+    "internship": { "company": "Centizen Inc", "start_date": "2021-01-18", "end_date": "2021-07-17", "months": 6 },
+    "total_experience_years": 0,
+    "availability": "30-day notice period",
+    "website": "https://mcp-portfolio-ten.vercel.app",
+    "linkedin": "https://linkedin.com/in/vishwakanth-s-7a17342b0",
+    "github": "https://github.com/vishwakanth183"
+  },
+  "skills": {
+    "key_skills": ["React", "Next.js", "TypeScript", "Node.js", "Nest.js", "React Native", "AWS", "GCP"],
+    "frontend": ["React", "Next.js", "TypeScript", "JavaScript", "Redux", "Tailwind CSS", "Material UI", "Framer Motion", "Bootstrap", "HTML/CSS"],
+    "backend": ["Node.js", "Nest.js", "FastAPI", "Python", "REST APIs", "Microservices"],
+    "mobile": ["React Native", "Play Store & App Store releases", "Push notifications"],
+    "data": ["PostgreSQL", "SQL", "NoSQL", "Firestore", "Redis"],
+    "cloud_devops": ["AWS", "GCP", "Docker", "Kubernetes", "Jenkins", "GitHub Actions", "CI/CD", "Jest", "Git"],
+    "ai": ["Claude API (certified)", "Model Context Protocol (MCP)", "FastMCP", "Google Gemini API", "Agent workflows", "Agent Skills"],
+    "system_design": ["High-level design", "Low-level design", "Load balancing & CDN", "Caching", "Database scaling & sharding", "Event-driven architecture"]
+  },
+  "system_design": {
+    "summary": "Designing scalable systems on Google Cloud and reasoning about their trade-offs.",
+    "focus_areas": [
+      {
+        "title": "Edge, load balancing & APIs",
+        "summary": "Load balancer with health checks and URL maps, Cloud CDN per backend, API Gateway for auth and rate limits.",
+        "tools": ["Cloud Load Balancing", "Cloud CDN", "API Gateway"],
+        "link": ""
+      },
+      {
+        "title": "Database scaling & sharding",
+        "summary": "Indexes, cache and replicas first; then bucket-based sharding where adding a shard never rehashes a user.",
+        "tools": ["Cloud SQL", "Read replicas", "Cloud Run jobs"],
+        "link": ""
+      },
+      {
+        "title": "Event-driven & caching",
+        "summary": "Pub/Sub fan-out with idempotent consumers and dead-letter queues; cache-aside with TTLs and invalidation.",
+        "tools": ["Pub/Sub", "Memorystore", "Firestore", "BigQuery"],
+        "link": ""
+      }
+    ],
+    "lld": ["OOP & SOLID", "Design patterns", "Seat booking & locking", "LRU cache", "Rate limiter"],
+    "case_studies": ["URL Shortener", "WhatsApp", "Uber", "YouTube", "Flipkart", "Swiggy"],
+    "gcp_toolset": ["Cloud Run", "GKE", "Cloud SQL", "Spanner", "Firestore", "BigQuery", "Memorystore", "Pub/Sub", "Cloud CDN", "API Gateway"]
+  },
+  "experience": [
+    {
+      "company": "NerdyLabs Pvt Ltd",
+      "short_name": "NerdyLabs",
+      "formerly": "Maghilhub Pvt Ltd",
+      "role": "Full Stack Developer",
+      "start_date": "2026-03-09",
+      "end_date": "Present",
+      "location": "Chennai, India",
+      "summary": "Full-stack development on a production loyalty and ordering platform for food and retail outlets, live across 40+ outlets. Next.js merchant portal plus customer and merchant apps on the web and as in-outlet kiosk apps (APK), on a Nest.js backend.",
+      "responsibilities": [],
+      "technologies": ["React", "Next.js", "Node.js", "Nest.js"],
+      "achievements": [
+        "Platform serves 300K+ registered customers across 40+ outlets"
+      ],
+      "positions": [
+        {
+          "project": "Loyalty",
+          "role": "Full Stack Developer",
+          "start_date": "2026-03-09",
+          "end_date": "Present",
+          "summary": "Loyalty module for the outlets' customers, built end to end from scratch.",
+          "responsibilities": [
+            "Led a 2-person team; built the entire Nest.js backend and the Next.js merchant portal.",
+            "Coordinated the system design with infra and planned the phased production release."
+          ],
+          "technologies": ["Next.js", "Nest.js", "Node.js"],
+          "achievements": []
+        },
+        {
+          "project": "Event Orders",
+          "role": "Full Stack Developer",
+          "start_date": "2026-03-09",
+          "end_date": "Present",
+          "summary": "Event ordering module.",
+          "responsibilities": [
+            "Designed and shipped the module as the sole developer."
+          ],
+          "technologies": ["Next.js", "Nest.js"],
+          "achievements": []
+        },
+        {
+          "project": "UrbanPiper integration",
+          "role": "Full Stack Developer",
+          "start_date": "2026-03-09",
+          "end_date": "Present",
+          "summary": "Integration with UrbanPiper for store, menu and order handling.",
+          "responsibilities": [
+            "Co-owned the integration with one other developer across store, menu and order handling."
+          ],
+          "technologies": ["Nest.js", "Node.js"],
+          "achievements": []
+        }
+      ]
+    },
+    {
+      "company": "Tata Consultancy Services (Client: Toyota)",
+      "short_name": "TCS",
+      "role": "Systems Engineer",
+      "start_date": "2024-08-14",
+      "end_date": "2026-03-06",
+      "location": "Chennai, India",
+      "summary": "Frontend developer on Toyota SmartPath, a multi-tenant US digital retail platform covering Toyota and Lexus, building dealer and consumer features for Toyota Financial Services.",
+      "responsibilities": [],
+      "technologies": ["React", "Next.js", "Jenkins", "Docker", "GitHub Actions", "AWS"],
+      "achievements": [],
+      "positions": [
+        {
+          "project": "Toyota Smart Path (Dealer Portal)",
+          "role": "Systems Engineer",
+          "start_date": "2024-08-14",
+          "end_date": "2026-03-06",
+          "summary": "Dealer and consumer features for Toyota SmartPath (Toyota Financial Services).",
+          "responsibilities": [
+            "Built dealer features in React and Next.js: dealer inventory screen, protection products, and dealer-side document verification and conversation screen.",
+            "Built the consumer purchase flow: product review, cash or loan, document upload, credit score visibility after verification, and the purchase lifecycle with payment handling and reminders.",
+            "Improved load and interaction speed on the dealer inventory and purchase-flow pages by code-splitting heavy components with lazy loading and memoising expensive renders.",
+            "Worked with the DevOps team (who owned the Jenkins and GitHub Actions pipelines to AWS) on deployment issues; production releases every 2 to 3 months.",
+            "Collaborated with design, backend and product teams in Agile sprints; took part in code reviews."
+          ],
+          "technologies": ["React", "Next.js", "Jenkins", "Docker", "GitHub Actions", "AWS"],
+          "achievements": []
+        }
+      ]
+    },
+    {
+      "company": "Centizen Inc",
+      "short_name": "Centizen",
+      "role": "Software Developer / Lead",
+      "start_date": "2021-01-18",
+      "end_date": "2024-08-08",
+      "location": "Tirunelveli, India",
+      "summary": "Joined as a Software Developer Intern (Jan–Jul 2021), then 3+ years full-time across three products, growing to lead-level contributions.",
+      "responsibilities": [],
+      "technologies": ["React", "React Native", "Redux", "TypeScript", "Node.js"],
+      "achievements": [
+        "Mr. Beyond Expectation – Centizen Inc, Dec 2023",
+        "Outstanding Contributor – Centizen Inc, Dec 2022",
+        "Shining Star in the Development field (Honour of Excellence) – Centizen Inc, Dec 2021",
+        "Led a 5-developer pod on ZenyoPayroll",
+        "Proposed and led a phased TypeScript migration (services, then Redux, then components) over 3 months without pausing regular releases"
+      ],
+      "positions": [
+        {
+          "project": "ZenyoPayroll",
+          "role": "Software Developer / Lead",
+          "start_date": "2024-02",
+          "end_date": "2024-08-08",
+          "summary": "Led development of payroll and HR modules for ZenyoPayroll, an HR management platform.",
+          "responsibilities": [
+            "Developed payroll and HR modules including dashboard, employee info, payslip handling, IT declarations, and loan management.",
+            "Deployed mobile apps to Play Store and App Store, ensuring smooth cross-platform functionality.",
+            "Conducted unit testing and wrote module documentation to maintain code quality and clarity.",
+            "Collaborated with team members to implement features efficiently, ensuring timely delivery."
+          ],
+          "technologies": ["React", "React Native", "Node.js"],
+          "achievements": []
+        },
+        {
+          "project": "ZenyoWorkforce",
+          "role": "Software Developer / Lead",
+          "start_date": "2023-09",
+          "end_date": "2024-01",
+          "summary": "Built core HR management modules for ZenyoWorkforce.",
+          "responsibilities": [
+            "Built key modules including dashboard, employee management, timesheet & expense tracking, and onboarding/offboarding.",
+            "Implemented push notifications to improve user engagement across platforms.",
+            "Assisted in app deployment to Play Store and App Store, handling release builds and configuration.",
+            "Worked closely with the team to develop and integrate features, maintaining smooth project progress."
+          ],
+          "technologies": ["React", "React Native", "Node.js"],
+          "achievements": []
+        },
+        {
+          "project": "Zenbasket",
+          "role": "Software Developer / Lead",
+          "start_date": "2021-01-18",
+          "end_date": "2023-09",
+          "summary": "Started on Zenbasket, an e-commerce platform, as a 6-month intern (Jan–Jul 2021) and continued full-time, growing to senior developer contributions.",
+          "responsibilities": [
+            "Delivered core modules: product, cart, options, customer, discounts, and order management.",
+            "Enhanced platform functionality with Redux state management and dynamic animations.",
+            "Scaled platform using TypeScript and Higher-Order Components (HOCs), improving maintainability and adaptability.",
+            "Collaborated in Agile teams to implement features efficiently and support platform growth."
+          ],
+          "technologies": ["React", "Redux", "TypeScript"],
+          "achievements": []
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Loyalty, Event Orders and UrbanPiper integration",
+      "company": "NerdyLabs Pvt Ltd",
+      "description": "Loyalty and ordering features on a platform serving 300K+ registered customers across 40+ outlets: Loyalty built end to end, Event Orders shipped as sole developer, UrbanPiper integration co-owned.",
+      "role": "Full Stack Developer",
+      "start_date": "2026-03-09",
+      "end_date": "Present",
+      "technologies": ["Next.js", "Nest.js", "Node.js"],
+      "responsibilities": [
+        "Loyalty: led a 2-person team; built the merchant portal and the whole backend.",
+        "Event Orders: designed and shipped as the sole developer.",
+        "UrbanPiper: co-owned store, menu and order handling with one other developer."
+      ],
+      "features": ["Loyalty", "Event Orders", "UrbanPiper integration", "Web and in-outlet kiosk (APK) apps"],
+      "achievements": [],
+      "links": { "live": "", "github": "" }
+    },
+    {
+      "name": "Toyota Smart Path (Dealer Portal)",
+      "company": "Tata Consultancy Services (Client: Toyota)",
+      "description": "Dealer and consumer features for Toyota SmartPath (Toyota Financial Services), a US digital retail platform for Toyota and Lexus, built while at TCS.",
+      "role": "Systems Engineer",
+      "start_date": "2024-08-14",
+      "end_date": "2026-03-06",
+      "technologies": ["React", "Next.js", "Jenkins", "Docker", "GitHub Actions", "AWS"],
+      "responsibilities": [
+        "Dealer inventory, protection products, document verification and chat.",
+        "Consumer purchase flow: cash or loan, document upload, credit score visibility, payment reminders.",
+        "Worked with DevOps on Jenkins and GitHub Actions deployments to AWS."
+      ],
+      "features": [],
+      "achievements": [],
+      "links": { "live": "", "github": "" }
+    },
+    {
+      "name": "ZenyoPayroll",
+      "company": "Centizen Inc",
+      "description": "HR management platform module covering payroll and HR operations.",
+      "role": "Software Developer / Lead",
+      "start_date": "2024-02",
+      "end_date": "2024-08-08",
+      "technologies": ["React", "React Native", "Node.js"],
+      "responsibilities": [
+        "Dashboard, employee info, payslip handling, IT declarations, loan management."
+      ],
+      "features": ["Payslip handling", "IT declarations", "Loan management"],
+      "achievements": [],
+      "links": { "live": "", "github": "" }
+    },
+    {
+      "name": "ZenyoWorkforce",
+      "company": "Centizen Inc",
+      "description": "HR management platform module covering workforce operations.",
+      "role": "Software Developer / Lead",
+      "start_date": "2023-09",
+      "end_date": "2024-01",
+      "technologies": ["React", "React Native", "Node.js"],
+      "responsibilities": [
+        "Dashboard, employee management, timesheet & expense tracking, onboarding/offboarding."
+      ],
+      "features": ["Push notifications", "Timesheet & expense tracking"],
+      "achievements": [],
+      "links": { "live": "", "github": "" }
+    },
+    {
+      "name": "Zenbasket",
+      "company": "Centizen Inc",
+      "description": "E-commerce platform; started as a 6-month intern (Jan–Jul 2021), then built and scaled it full-time until Sep 2023.",
+      "role": "Software Developer / Lead",
+      "start_date": "2021-01-18",
+      "end_date": "2023-09",
+      "technologies": ["React", "Redux", "TypeScript"],
+      "responsibilities": [
+        "Product, cart, options, customer, discounts, and order management modules."
+      ],
+      "features": ["Dynamic animations", "Redux-driven state management"],
+      "achievements": [],
+      "links": { "live": "", "github": "" }
+    },
+    {
+      "name": "PortfolioMCP",
+      "company": "Personal Project",
+      "description": "This portfolio itself — an MCP-powered site where an AI chat assistant answers visitor questions about skills and projects from data retrieved through MCP tools and flags missing details instead of guessing, built as a Python MCP server/client with a Next.js frontend.",
+      "role": "Personal Project",
+      "start_date": "2026-08",
+      "end_date": "Present",
+      "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "Python", "Model Context Protocol (MCP)", "FastMCP", "Google Gemini API"],
+      "responsibilities": [],
+      "features": [
+        "MCP server (FastMCP) exposing 5 tools, 7 resources and 3 prompts over the candidate's portfolio data",
+        "Gemini-backed chat loop that gets facts only through MCP tools and flags missing details instead of guessing (checked manually; no automated test set)",
+        "SMTP-backed contact form for direct outreach"
+      ],
+      "achievements": [],
+      "links": { "live": "https://mcp-portfolio-ten.vercel.app", "github": "https://github.com/vishwakanth183/MCP_PORTFOLIO" }
+    },
+    {
+      "name": "VJourney",
+      "company": "Personal Project",
+      "description": "Trip-sharing platform for India: host or join trips and split rent, fuel and toll. Built independently, end to end.",
+      "role": "Personal Project (independent, full stack)",
+      "start_date": "2026-10",
+      "end_date": "Present",
+      "technologies": ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Redis", "Firestore", "Docker", "GitHub Actions"],
+      "responsibilities": [
+        "Designed the data model, API, UI and deployment pipeline alone.",
+        "Split storage by consistency need: Postgres for trips, seats and cost split; Firestore for chat and notifications; Redis as a cache-aside layer.",
+        "Designed around free-tier limits, with a one-to-one migration path to GCP (Cloud Run, Cloud SQL, Pub/Sub, Memorystore)."
+      ],
+      "features": [
+        "Seat booking uses a PostgreSQL row lock plus a CHECK constraint to prevent overbooking: in a load test, 50 simultaneous joins on 3 seats gave exactly 3 confirmed and 47 rejected, verified in the API and the database",
+        "Trip ranking 0–100 by how well each trip matches a search: destination 50, date overlap 30, budget 20, with partial credit",
+        "In-app (not push) join notifications through a Redis Streams queue into Firestore; live chat on Firestore. Runs on seeded test data, no real users"
+      ],
+      "achievements": [],
+      "links": { "live": "https://v-journey.vercel.app", "github": "" }
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech",
+      "field": "Information Technology",
+      "institution": "Francis Xavier Engineering College",
+      "start_date": "2017",
+      "end_date": "2021",
+      "location": "Tirunelveli, India",
+      "details": "GPA: 8.7/10, no arrears. Academic Topper (2018 & 2019). Multiple mini-project and hackathon awards. 800+ medals on Skillrack coding platform."
+    },
+    {
+      "degree": "12th Standard (HSC)",
+      "field": "",
+      "institution": "",
+      "start_date": "",
+      "end_date": "",
+      "location": "",
+      "details": "87%"
+    },
+    {
+      "degree": "10th Standard (SSLC)",
+      "field": "",
+      "institution": "",
+      "start_date": "",
+      "end_date": "",
+      "location": "",
+      "details": "93%"
+    }
+  ],
+  "certifications": [
+    { "name": "Google Cloud Digital Leader Certification", "issuer": "Google Cloud", "date": "", "credential_url": "https://www.credly.com/badges/b4cab695-1a2c-4284-810d-3c6a2ebcac45/public_url" },
+    { "name": "Google Generative AI Leader Certification", "issuer": "Google Cloud", "date": "", "credential_url": "https://www.credly.com/badges/51bc611d-cf73-4035-b707-e00afd9ddf91/linked_in_profile" },
+
+    { "name": "AI Fluency: Framework & Foundations", "issuer": "Anthropic", "date": "", "credential_url": "https://verify.skilljar.com/c/wqymqygbbhbp" },
+    { "name": "Building with the Claude API", "issuer": "Anthropic", "date": "", "credential_url": "https://verify.skilljar.com/c/w4bznu7yfpa7" },
+    { "name": "Model Context Protocol", "issuer": "Anthropic", "date": "", "credential_url": "https://verify.skilljar.com/c/pnds3qj4w2hh" },
+    { "name": "Model Context Protocol: Advanced Topics", "issuer": "Anthropic", "date": "", "credential_url": "https://verify.skilljar.com/c/8k4yisazkeuo" },
+
+    { "name": "Microsoft Programming Using Python", "issuer": "Microsoft", "date": "", "credential_url": "https://www.certiport.com/portal/Pages/PrintTranscriptInfo.aspx?action=Cert&id=395&cvid=ps3g9f4ujl9MOfZObeWxFg==" },
+
+    { "name": "Agent Skills", "issuer": "Anthropic", "date": "", "credential_url": "https://verify.skilljar.com/c/w4uzu4g69jk6" },
+
+    { "name": "Full Stack Web Development", "issuer": "Coursera", "date": "", "credential_url": "https://www.coursera.org/account/accomplishments/verify/C5ICI83H0HMB" },
+
+    { "name": "Kubernetes Microservices", "issuer": "LinkedIn Learning", "date": "", "credential_url": "" },
+    { "name": "AWS EKS", "issuer": "LinkedIn Learning", "date": "", "credential_url": "" },
+    { "name": "GitHub Actions", "issuer": "LinkedIn Learning", "date": "", "credential_url": "" },
+    { "name": "AWS Essentials", "issuer": "LinkedIn Learning", "date": "", "credential_url": "" },
+    { "name": "Docker for Developers", "issuer": "LinkedIn Learning", "date": "", "credential_url": "" },
+    { "name": "Angular Essentials", "issuer": "LinkedIn Learning", "date": "", "credential_url": "" },
+    { "name": "CI/CD DevOps", "issuer": "LinkedIn Learning", "date": "", "credential_url": "" },
+
+    { "name": "Prompt Engineering", "issuer": "Udemy", "date": "", "credential_url": "https://www.udemy.com/certificate/UC-477ba945-5f75-4df0-a5bd-bce395dcdf5c/" },
+    { "name": "Bootstrap 5", "issuer": "Udemy", "date": "", "credential_url": "https://www.udemy.com/certificate/UC-8a4ad087-620d-4078-976c-4225a39c0773/" },
+    { "name": "Tailwind CSS", "issuer": "Udemy", "date": "", "credential_url": "https://www.udemy.com/certificate/UC-972944e0-bfae-4efd-9d66-71a3b341eb20/" },
+    { "name": "Flutter and Dart", "issuer": "Udemy", "date": "", "credential_url": "https://www.udemy.com/certificate/UC-68de5e90-1d81-4e40-8fd5-e525f8db8997/" },
+    { "name": "Next.js & React", "issuer": "Udemy", "date": "", "credential_url": "https://www.udemy.com/certificate/UC-588d4ec0-e4a7-43fa-8ad6-4add5ae60dbd/" },
+    { "name": "Figma", "issuer": "Udemy", "date": "", "credential_url": "https://www.udemy.com/certificate/UC-a1fcb06a-8195-45eb-83ad-48be98eeaa21/" },
+    { "name": "Adobe Illustrator", "issuer": "Udemy", "date": "", "credential_url": "https://www.udemy.com/certificate/UC-519f3270-6765-4004-afa8-dd20ce096b19/" },
+    { "name": "Adobe Photoshop", "issuer": "Udemy", "date": "", "credential_url": "https://www.udemy.com/certificate/UC-3ac1c57b-b0fd-44b2-8994-7df5f9aafd7f/" },
+    { "name": "Adobe After Effects", "issuer": "Udemy", "date": "", "credential_url": "https://www.udemy.com/certificate/UC-f86d800c-2740-47ea-884b-623d3c5434af/" },
+    { "name": "Adobe Premiere Pro", "issuer": "Udemy", "date": "", "credential_url": "https://www.udemy.com/certificate/UC-b5eda974-f12a-453a-845f-0c4b493defc4/" },
+    { "name": "React Native", "issuer": "Udemy", "date": "", "credential_url": "https://www.udemy.com/certificate/UC-35928c7d-d37f-4795-9b0f-6ed1c5d84bda/" },
+
+    { "name": "Call Taxi Booking – Mini Project", "issuer": "Skillrack", "date": "", "credential_url": "https://www.skillrack.com/faces/free/certificate.xhtml?t=cert&id=136954&key=DVG" },
+    { "name": "Programming Challenge Medals", "issuer": "Skillrack", "date": "", "credential_url": "https://www.skillrack.com/faces/free/certificate.xhtml?t=cert&id=142999&key=BIH" },
+    { "name": "SQL", "issuer": "Skillrack", "date": "", "credential_url": "https://www.skillrack.com/faces/free/certificate.xhtml?t=cert&id=97232&key=QXC" },
+    { "name": "Daily Challenge Medals", "issuer": "Skillrack", "date": "", "credential_url": "https://www.skillrack.com/faces/free/certificate.xhtml?t=cert&id=117708&key=DDQ" },
+    { "name": "C Programming", "issuer": "Skillrack", "date": "", "credential_url": "https://www.skillrack.com/faces/free/certificate.xhtml?t=cert&id=96609&key=XYJ" },
+
+    { "name": "HTML", "issuer": "SoloLearn", "date": "", "credential_url": "https://www.sololearn.com/en/certificates/CT-GUZ7ZFQG" },
+    { "name": "JavaScript", "issuer": "SoloLearn", "date": "", "credential_url": "https://www.sololearn.com/en/certificates/CT-RCWLDYQN" },
+    { "name": "C++ Programming", "issuer": "SoloLearn", "date": "", "credential_url": "https://www.sololearn.com/en/certificates/CC-ZFGSLMLJ" }
+  ],
+  "target_roles": ["Software Development Engineer (SDE)", "Full Stack Developer", "Frontend Developer (React/Next.js)", "Software Engineer – AI/MCP Systems"],
+  "professional_preferences": {
+    "preferred_work_mode": "Hybrid, Chennai. Open to roles abroad.",
+    "preferred_shift": "",
+    "other": ""
+  }
+}
