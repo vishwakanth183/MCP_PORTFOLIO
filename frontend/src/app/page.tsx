@@ -1,9 +1,12 @@
+import { cache, Suspense } from "react";
 import CertificationsScroller from "@/components/CertificationsScroller";
 import Chat from "@/components/Chat";
 import CodingAvatar from "@/components/CodingAvatar";
 import ContactForm from "@/components/ContactForm";
 import Nav from "@/components/Nav";
 import RoleRotator from "@/components/RoleRotator";
+import ScrollReveal from "@/components/ScrollReveal";
+import { HeroSkeleton, SectionsSkeleton } from "@/components/Skeletons";
 import SkillsSection from "@/components/SkillsSection";
 import {
   getPortfolio,
@@ -11,6 +14,7 @@ import {
   type Project,
   type PortfolioData,
 } from "@/lib/api";
+import { reveal } from "@/lib/reveal";
 
 // Data stores dates as ISO (full "YYYY-MM-DD", partial "YYYY-MM", or just
 // "YYYY") plus the literal string "Present". Render each with only as much
@@ -51,8 +55,9 @@ function SectionHeading({
   title: string;
 }) {
   return (
-    <div className="flex flex-col gap-1">
-      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-via)]">
+    <div {...reveal()} className="flex flex-col gap-1">
+      <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-ink)]">
+        <span className="h-px w-6 bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-to)]" />
         {eyebrow}
       </span>
       <h2 className="text-2xl font-bold sm:text-3xl">{title}</h2>
@@ -62,7 +67,7 @@ function SectionHeading({
 
 function Pill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full border border-[var(--border)] bg-white/5 px-3 py-1 text-xs text-[var(--muted)]">
+    <span className="rounded-full border border-[var(--mint-strong)] bg-[var(--mint)] px-3 py-1 text-xs text-[var(--accent-ink)]">
       {children}
     </span>
   );
@@ -79,7 +84,7 @@ function ExperienceCard({ exp }: { exp: Experience }) {
   const showAggregate = positions.length !== 1;
 
   return (
-    <div className="card flex flex-col gap-3 rounded-2xl p-6">
+    <div {...reveal()} className="card card-hover flex flex-col gap-3 rounded-2xl p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="font-semibold text-[var(--foreground)]">
@@ -116,7 +121,7 @@ function ExperienceCard({ exp }: { exp: Experience }) {
         </>
       )}
       {exp.achievements.length > 0 && (
-        <ul className="list-disc pl-5 text-sm text-[var(--accent-via)]">
+        <ul className="list-disc pl-5 text-sm font-medium text-[var(--accent-ink)] marker:text-[var(--accent-via)]">
           {exp.achievements.map((a, j) => (
             <li key={j}>{a}</li>
           ))}
@@ -127,7 +132,7 @@ function ExperienceCard({ exp }: { exp: Experience }) {
         <div
           className={
             showAggregate
-              ? "mt-2 flex flex-col gap-4 border-l-2 border-[var(--border)] pl-5"
+              ? "mt-2 flex flex-col gap-4 border-l-2 border-[var(--mint-strong)] pl-5"
               : "flex flex-col gap-4"
           }
         >
@@ -171,25 +176,28 @@ function ProjectCard({
   project,
   variant = "professional",
   showCode = true,
+  delay = 0,
 }: {
   project: Project;
   variant?: "professional" | "personal";
   showCode?: boolean;
+  delay?: number;
 }) {
   const isPersonal = variant === "personal";
   const codeUrl = showCode ? project.links.github : "";
 
   return (
     <div
+      {...reveal(delay)}
       className={
         isPersonal
-          ? "flex flex-col gap-2 rounded-2xl border border-cyan-400/25 bg-[#0b1f22] p-6"
-          : "card flex flex-col gap-2 rounded-2xl p-6"
+          ? "card card-hover flex flex-col gap-2 rounded-2xl !border-[var(--mint-strong)] !bg-gradient-to-br from-[var(--mint)] to-white p-6"
+          : "card card-hover flex flex-col gap-2 rounded-2xl p-6"
       }
     >
       <p className="font-semibold text-[var(--foreground)]">{project.name}</p>
       {project.company && project.company !== "Personal Project" && (
-        <p className="text-xs text-[var(--accent-via)]">{project.company}</p>
+        <p className="text-xs font-medium text-[var(--accent-ink)]">{project.company}</p>
       )}
       <p className="text-sm text-[var(--muted)]">{project.description}</p>
       {isPersonal && project.features.length > 0 && (
@@ -205,7 +213,7 @@ function ProjectCard({
             isPersonal ? (
               <span
                 key={t}
-                className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs text-cyan-300"
+                className="rounded-full border border-[var(--accent-via)]/30 bg-white px-3 py-1 text-xs text-[var(--accent-ink)]"
               >
                 {t}
               </span>
@@ -222,7 +230,7 @@ function ProjectCard({
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[var(--foreground)] underline underline-offset-4 hover:text-[var(--accent-via)]"
+              className="font-medium text-[var(--foreground)] underline underline-offset-4 hover:text-[var(--accent-ink)]"
             >
               Live ↗
             </a>
@@ -232,7 +240,7 @@ function ProjectCard({
               href={codeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[var(--foreground)] underline underline-offset-4 hover:text-[var(--accent-via)]"
+              className="font-medium text-[var(--foreground)] underline underline-offset-4 hover:text-[var(--accent-ink)]"
             >
               Code ↗
             </a>
@@ -243,16 +251,111 @@ function ProjectCard({
   );
 }
 
-function PortfolioContent({ data }: { data: PortfolioData }) {
-  const {
-    profile,
-    skills,
-    system_design,
-    experience,
-    projects,
-    target_roles,
-    certifications,
-  } = data;
+// One fetch per request, shared by every streamed section below (React's
+// cache dedupes it). A failure resolves to null instead of throwing so each
+// section can degrade on its own rather than taking down the whole page.
+const loadPortfolio = cache(async (): Promise<PortfolioData | null> => {
+  try {
+    return await getPortfolio();
+  } catch {
+    return null;
+  }
+});
+
+async function HeroContent() {
+  const data = await loadPortfolio();
+  if (!data) {
+    return (
+      <div className="flex flex-col items-center gap-4">
+        <div className="avatar-float">
+          <CodingAvatar className="avatar-ring h-36 w-36 sm:h-40 sm:w-40" />
+        </div>
+        <p className="max-w-md text-sm text-red-600">
+          Couldn&apos;t load the portfolio details right now. Please refresh in
+          a moment.
+        </p>
+      </div>
+    );
+  }
+
+  const { profile, experience, target_roles } = data;
+  const latestRole = experience[0];
+
+  return (
+    <div className="hero-stagger relative flex flex-col items-center gap-6">
+      <div className="avatar-float">
+        <CodingAvatar className="avatar-ring h-36 w-36 sm:h-40 sm:w-40" />
+      </div>
+
+      <p className="text-sm text-[var(--muted)]">Hello! I&apos;m</p>
+      <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+        <span className="gradient-text">{profile.name}</span>
+      </h1>
+
+      <p className="text-lg text-[var(--muted)] sm:text-xl">
+        <RoleRotator roles={target_roles} />
+      </p>
+
+      <p className="max-w-xl text-sm leading-6 text-[var(--muted)] sm:text-base">
+        {profile.summary}
+      </p>
+
+      {latestRole && (
+        <p className="text-sm text-[var(--muted)]">
+          Currently building at{" "}
+          <span className="font-semibold text-[var(--foreground)]">
+            {latestRole.company}
+          </span>
+        </p>
+      )}
+
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="#chat"
+          className="btn-primary rounded-full px-5 py-2.5 text-sm font-semibold shadow-lg shadow-emerald-600/25 transition-transform hover:-translate-y-0.5 hover:scale-105"
+        >
+          Ask my AI assistant
+        </a>
+        {profile.github && (
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-[var(--border)] bg-white px-5 py-2.5 text-sm font-medium text-[var(--foreground)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent-via)] hover:text-[var(--accent-ink)]"
+          >
+            GitHub
+          </a>
+        )}
+        {profile.linkedin && (
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-[var(--border)] bg-white px-5 py-2.5 text-sm font-medium text-[var(--foreground)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent-via)] hover:text-[var(--accent-ink)]"
+          >
+            LinkedIn
+          </a>
+        )}
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs text-[var(--muted)]">
+        {profile.location && <span>{profile.location}</span>}
+        {profile.total_experience_years > 0 && (
+          <>
+            <span className="opacity-40">•</span>
+            <span>{profile.total_experience_years}+ years experience</span>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+async function MainSections() {
+  const data = await loadPortfolio();
+  if (!data) return null;
+
+  const { skills, system_design, experience, projects, certifications } = data;
   const professionalProjects = projects.filter(
     (p) => p.company !== "Personal Project"
   );
@@ -262,87 +365,9 @@ function PortfolioContent({ data }: { data: PortfolioData }) {
   // Side-by-side cards look uneven when only some have a Code link (private
   // repos), so show Code only when every personal project has one.
   const showPersonalCode = personalProjects.every((p) => p.links.github);
-  const latestRole = experience[0];
-  const year = new Date().getFullYear();
 
   return (
     <>
-      <Nav initials="VK" />
-
-      {/* Hero */}
-      <section
-        id="home"
-        className="relative mx-auto flex max-w-5xl flex-col items-center gap-6 overflow-hidden px-6 pb-20 pt-20 text-center sm:pt-28"
-      >
-        <div className="glow-orb -left-20 top-10 h-72 w-72 bg-[var(--accent-from)]" />
-        <div className="glow-orb -right-16 top-40 h-72 w-72 bg-[var(--accent-to)]" />
-
-        <CodingAvatar className="h-36 w-36 drop-shadow-lg sm:h-40 sm:w-40" />
-
-        <p className="text-sm text-[var(--muted)]">Hello! I&apos;m</p>
-        <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-          <span className="gradient-text">{profile.name}</span>
-        </h1>
-
-        <p className="text-lg text-[var(--muted)] sm:text-xl">
-          <RoleRotator roles={target_roles} />
-        </p>
-
-        <p className="max-w-xl text-sm leading-6 text-[var(--muted)] sm:text-base">
-          {profile.summary}
-        </p>
-
-        {latestRole && (
-          <p className="text-sm text-[var(--muted)]">
-            Currently building at{" "}
-            <span className="font-semibold text-[var(--foreground)]">
-              {latestRole.company}
-            </span>
-          </p>
-        )}
-
-        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#chat"
-            className="rounded-full bg-gradient-to-r from-[var(--accent-from)] via-[var(--accent-via)] to-[var(--accent-to)] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[var(--accent-via)]/20 transition-transform hover:scale-105"
-          >
-            Ask my AI assistant
-          </a>
-          {profile.github && (
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-white/30"
-            >
-              GitHub
-            </a>
-          )}
-          {profile.linkedin && (
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-white/30"
-            >
-              LinkedIn
-            </a>
-          )}
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs text-[var(--muted)]">
-          {profile.location && <span>{profile.location}</span>}
-          {profile.total_experience_years > 0 && (
-            <>
-              <span className="opacity-40">•</span>
-              <span>{profile.total_experience_years}+ years experience</span>
-            </>
-          )}
-        </div>
-      </section>
-
-      <div className="mx-auto grid max-w-6xl gap-x-10 px-6 lg:grid-cols-[minmax(0,1fr)_400px]">
-      <div className="flex min-w-0 flex-col">
       {/* Experience */}
       {experience.length > 0 && (
         <section id="experience" className="flex flex-col gap-8 py-16">
@@ -361,7 +386,7 @@ function PortfolioContent({ data }: { data: PortfolioData }) {
           <SectionHeading eyebrow="Professional Work" title="Projects" />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {professionalProjects.map((p, i) => (
-              <ProjectCard key={i} project={p} />
+              <ProjectCard key={i} project={p} delay={(i % 2) * 120} />
             ))}
           </div>
         </section>
@@ -378,11 +403,13 @@ function PortfolioContent({ data }: { data: PortfolioData }) {
                 project={p}
                 variant="personal"
                 showCode={showPersonalCode}
+                delay={(i % 2) * 120}
               />
             ))}
           </div>
         </section>
       )}
+
       {/* Skills */}
       <section id="skills" className="flex flex-col gap-8 py-16">
         <SectionHeading eyebrow="Toolbox" title="Skills" />
@@ -399,105 +426,160 @@ function PortfolioContent({ data }: { data: PortfolioData }) {
       {certifications.length > 0 && (
         <section id="certifications" className="flex flex-col gap-8 py-16">
           <SectionHeading eyebrow="Credentials" title="Certifications" />
-          <p className="-mt-4 text-xs text-[var(--muted)]">
+          <p {...reveal()} className="-mt-4 text-xs text-[var(--muted)]">
             Anthropic, Google Cloud and Microsoft credentials highlighted —
             tap any card to open its verification link.
           </p>
-          <CertificationsScroller certifications={certifications} />
+          <div {...reveal()}>
+            <CertificationsScroller certifications={certifications} />
+          </div>
         </section>
       )}
+    </>
+  );
+}
 
+async function ChatHeading() {
+  const data = await loadPortfolio();
+  return (
+    <SectionHeading
+      eyebrow="MCP-powered"
+      title={data ? `Ask about ${data.profile.name}` : "Ask my AI assistant"}
+    />
+  );
+}
+
+async function FooterLinks() {
+  const data = await loadPortfolio();
+  if (!data) return null;
+  const { profile, target_roles } = data;
+
+  return (
+    <>
+      {target_roles.length > 0 && (
+        <p className="text-sm text-[var(--muted)]">
+          Open to roles as {target_roles.join(", ")}.
+        </p>
+      )}
+      <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
+        {/* profile.website is this site itself, so it's left to the chat. */}
+        {profile.linkedin && (
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--foreground)] underline underline-offset-4 hover:text-[var(--accent-ink)]"
+          >
+            LinkedIn
+          </a>
+        )}
+        {profile.github && (
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--foreground)] underline underline-offset-4 hover:text-[var(--accent-ink)]"
+          >
+            GitHub
+          </a>
+        )}
       </div>
+    </>
+  );
+}
 
-      {/* Chat — sticky alongside the content on large screens. Capped to
-          the viewport height as a safety net for short viewports; the
-          scrollbar is hidden here (wheel/trackpad still work) rather than
-          styled, since this sticky container doesn't respect
-          ::-webkit-scrollbar-button the way the main page scrollbar does.
-          The visible, arrow-free scroll affordance is the chat message
-          list itself (Chat.tsx), which is what actually grows over time —
-          this outer cap should rarely engage at all with tighter padding. */}
-      <aside
-        id="chat"
-        className="thin-scrollbar min-w-0 overscroll-contain py-8 lg:sticky lg:top-24 lg:h-fit lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:py-8"
+async function FooterCopyright() {
+  const data = await loadPortfolio();
+  const year = new Date().getFullYear();
+  return (
+    <p className="mt-6 text-xs text-[var(--muted)]">
+      © {year}
+      {data ? ` ${data.profile.name}` : ""}. Built with Next.js, FastAPI and
+      MCP.
+    </p>
+  );
+}
+
+// The page shell (nav, hero frame, chat, contact form) renders immediately;
+// everything that needs MCP data streams in behind its own <Suspense>, so a
+// slow backend (e.g. a free-tier cold start) shows skeletons, not a blank page.
+export default function Home() {
+  return (
+    <div className="flex flex-1 flex-col bg-[var(--background)]">
+      <Nav initials="VK" />
+
+      {/* Hero */}
+      <section
+        id="home"
+        className="relative flex w-full flex-col items-center gap-6 overflow-hidden px-6 pb-20 pt-20 text-center sm:pt-28"
       >
-        <div className="flex flex-col gap-4">
-          <SectionHeading
-            eyebrow="MCP-powered"
-            title={`Ask about ${profile.name}`}
-          />
-          <Chat />
+        <div className="glow-orb -left-20 top-10 h-72 w-72 bg-[var(--accent-via)] lg:left-[10%]" />
+        <div className="glow-orb orb-alt -right-16 top-40 h-72 w-72 bg-[#a3e635] lg:right-[10%]" />
+
+        <Suspense fallback={<HeroSkeleton />}>
+          <HeroContent />
+        </Suspense>
+      </section>
+
+      <div className="mx-auto grid w-full max-w-6xl gap-x-10 px-6 lg:grid-cols-[minmax(0,1fr)_400px]">
+        <div className="flex min-w-0 flex-col">
+          <Suspense fallback={<SectionsSkeleton />}>
+            <MainSections />
+          </Suspense>
         </div>
-      </aside>
+
+        {/* Chat — sticky alongside the content on large screens. Capped to
+            the viewport height as a safety net for short viewports; the
+            scrollbar is hidden here (wheel/trackpad still work) rather than
+            styled, since this sticky container doesn't respect
+            ::-webkit-scrollbar-button the way the main page scrollbar does.
+            The visible, arrow-free scroll affordance is the chat message
+            list itself (Chat.tsx), which is what actually grows over time —
+            this outer cap should rarely engage at all with tighter padding.
+            The chat itself is outside every Suspense boundary, so it's
+            usable while the portfolio sections are still loading. */}
+        <aside
+          id="chat"
+          className="thin-scrollbar min-w-0 overscroll-contain py-8 lg:sticky lg:top-24 lg:h-fit lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:py-8"
+        >
+          <div className="flex flex-col gap-4">
+            <Suspense
+              fallback={
+                <SectionHeading
+                  eyebrow="MCP-powered"
+                  title="Ask my AI assistant"
+                />
+              }
+            >
+              <ChatHeading />
+            </Suspense>
+            <div {...reveal()}>
+              <Chat />
+            </div>
+          </div>
+        </aside>
       </div>
 
       {/* Contact / Footer */}
       <footer
         id="contact"
-        className="border-t border-[var(--border)] px-6 py-16 text-center"
+        className="border-t border-[var(--border)] bg-gradient-to-b from-[var(--background-soft)] to-[var(--mint)] px-6 py-16 text-center"
       >
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-4">
+        <div {...reveal()} className="mx-auto flex max-w-2xl flex-col items-center gap-4">
           <h2 className="text-2xl font-bold">Let&apos;s connect</h2>
-          {target_roles.length > 0 && (
-            <p className="text-sm text-[var(--muted)]">
-              Open to roles as {target_roles.join(", ")}.
-            </p>
-          )}
-          <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
-            {/* profile.website is this site itself, so it's left to the chat. */}
-            {profile.linkedin && (
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--foreground)] underline underline-offset-4 hover:text-[var(--accent-via)]"
-              >
-                LinkedIn
-              </a>
-            )}
-            {profile.github && (
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--foreground)] underline underline-offset-4 hover:text-[var(--accent-via)]"
-              >
-                GitHub
-              </a>
-            )}
-          </div>
+          <Suspense fallback={null}>
+            <FooterLinks />
+          </Suspense>
 
           <ContactForm />
 
-          <p className="mt-6 text-xs text-[var(--muted)]">
-            © {year} {profile.name}. Built with Next.js, FastAPI and MCP.
-          </p>
+          <Suspense fallback={null}>
+            <FooterCopyright />
+          </Suspense>
         </div>
       </footer>
-    </>
-  );
-}
 
-export default async function Home() {
-  let data: PortfolioData | null = null;
-  let loadError: string | null = null;
-
-  try {
-    data = await getPortfolio();
-  } catch {
-    loadError =
-      "Couldn't load portfolio data from the backend. Start the FastAPI service (uvicorn api.chat_server:app) and refresh.";
-  }
-
-  return (
-    <div className="flex flex-1 flex-col bg-[var(--background)]">
-      {loadError ? (
-        <p className="mx-auto max-w-2xl px-6 py-20 text-center text-sm text-red-300">
-          {loadError}
-        </p>
-      ) : (
-        data && <PortfolioContent data={data} />
-      )}
+      <ScrollReveal />
     </div>
   );
 }

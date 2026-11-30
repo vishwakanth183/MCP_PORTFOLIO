@@ -189,6 +189,24 @@ minutes — this happened once already during initial development.
     caller to parse as JSON. If unifying them later, verify both call sites
     (`/api/chat` and `research_agent.py`/`content_agent.py`) still behave
     identically for thought_signature replay and tool-result formatting.
+15. **The home page streams; MCP data never blocks first paint.**
+    `frontend/src/app/page.tsx` renders the shell (nav, hero frame, chat,
+    contact form) immediately and each data section awaits a shared
+    `React.cache`d `loadPortfolio()` behind its own `<Suspense>` (skeletons
+    in `components/Skeletons.tsx`). Two traps hit while building it:
+    (a) React does **not hydrate a Suspense fallback** while its server
+    content is still pending, so client hooks inside a fallback never run —
+    the "waking up the server" notice is CSS-delayed (`.slow-notice`), not a
+    `useEffect` timer. (b) Streamed sections can land in the DOM before React
+    hydrates them, so `ScrollReveal` watches for them with a
+    MutationObserver, and reveal targets use `{...reveal(delay)}` from
+    `lib/reveal.ts` (server-rendered delay + `suppressHydrationWarning`)
+    instead of having JS write attributes — otherwise hydration mismatches.
+    To test a slow backend, put a delaying proxy on :8000 in front of a
+    backend on :8001. Also note: when the Browser pane is hidden its tabs are
+    background pages and may not paint at all — check
+    `performance.getEntriesByType('paint')` or the raw HTML stream before
+    concluding a skeleton "doesn't render".
 
 ## Editing `data/portfolio.json`
 

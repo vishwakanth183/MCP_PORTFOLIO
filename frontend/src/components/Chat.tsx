@@ -62,7 +62,11 @@ export default function Chat() {
 
   return (
     <div className="card flex flex-col rounded-2xl">
-      <div className="border-b border-[var(--border)] px-5 py-3">
+      <div className="flex items-center gap-2 rounded-t-2xl border-b border-[var(--border)] bg-[var(--mint)] px-5 py-3">
+        <span className="relative flex h-2 w-2 shrink-0">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-via)] opacity-60" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-via)]" />
+        </span>
         <p className="text-xs text-[var(--muted)]">
           Answers are grounded in the candidate&apos;s portfolio data via MCP
           tools — not invented.
@@ -80,7 +84,7 @@ export default function Chat() {
               <button
                 key={q}
                 onClick={() => send(q)}
-                className="w-fit rounded-full border border-[var(--border)] px-3 py-1.5 text-left text-xs text-[var(--muted)] transition-colors hover:border-[var(--accent-via)] hover:text-[var(--foreground)]"
+                className="w-fit rounded-full border border-[var(--mint-strong)] bg-[var(--mint)] px-3 py-1.5 text-left text-xs text-[var(--accent-ink)] transition-all hover:-translate-y-0.5 hover:border-[var(--accent-via)] hover:bg-white hover:shadow-sm"
               >
                 {q}
               </button>
@@ -93,8 +97,8 @@ export default function Chat() {
             key={i}
             className={
               m.role === "user"
-                ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-r from-[var(--accent-from)] via-[var(--accent-via)] to-[var(--accent-to)] px-4 py-2 text-sm text-white"
-                : "mr-auto max-w-[85%] rounded-2xl rounded-bl-sm border border-[var(--border)] bg-white/5 px-4 py-2 text-sm text-[var(--foreground)]"
+                ? "msg-enter ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-r from-[var(--accent-from)] to-[var(--accent-via)] px-4 py-2 text-sm text-white"
+                : "msg-enter mr-auto max-w-[85%] rounded-2xl rounded-bl-sm border border-[var(--mint-strong)] bg-[var(--mint)] px-4 py-2 text-sm text-[var(--foreground)]"
             }
           >
             <p className="whitespace-pre-wrap">{m.content}</p>
@@ -118,11 +122,16 @@ export default function Chat() {
         ))}
 
         {loading && (
-          <div className="mr-auto max-w-[85%] rounded-2xl rounded-bl-sm border border-[var(--border)] bg-white/5 px-4 py-2 text-sm text-[var(--muted)]">
-            Thinking…
+          <div className="msg-enter mr-auto flex max-w-[85%] items-center gap-2 rounded-2xl rounded-bl-sm border border-[var(--mint-strong)] bg-[var(--mint)] px-4 py-2 text-sm text-[var(--muted)]">
+            <span className="flex gap-1">
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--accent-via)] [animation-delay:-0.3s]" />
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--accent-via)] [animation-delay:-0.15s]" />
+              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--accent-via)]" />
+            </span>
+            Thinking
           </div>
         )}
-        {error && <p className="text-xs text-red-400">{error}</p>}
+        {error && <p className="text-xs text-red-600">{error}</p>}
       </div>
 
       <form
@@ -136,12 +145,12 @@ export default function Chat() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about skills, projects, experience…"
-          className="min-w-0 flex-1 rounded-full border border-[var(--border)] bg-transparent px-4 py-2 text-sm text-[var(--foreground)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--accent-via)]"
+          className="min-w-0 flex-1 rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm text-[var(--foreground)] outline-none transition-shadow placeholder:text-[var(--muted)] focus:border-[var(--accent-via)] focus:ring-4 focus:ring-emerald-500/10"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="rounded-full bg-gradient-to-r from-[var(--accent-from)] via-[var(--accent-via)] to-[var(--accent-to)] px-4 py-2 text-sm font-medium text-white transition-opacity disabled:opacity-40"
+          className="btn-primary rounded-full px-4 py-2 text-sm font-medium transition-all hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
         >
           Send
         </button>

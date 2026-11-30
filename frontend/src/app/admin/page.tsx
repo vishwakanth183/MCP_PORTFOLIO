@@ -32,8 +32,8 @@ function ValidationSummary({ draft }: { draft: Draft }) {
     <div
       className={
         passed
-          ? "rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300"
-          : "rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300"
+          ? "rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700"
+          : "rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600"
       }
     >
       <p className="font-medium">
@@ -80,9 +80,9 @@ function DraftPanel({
   }
 
   return (
-    <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-black/20 p-4">
+    <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--background-soft)] p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="rounded-full bg-white/5 px-2.5 py-0.5 text-xs uppercase tracking-wide text-[var(--accent-via)]">
+        <span className="rounded-full bg-[var(--mint)] px-2.5 py-0.5 text-xs uppercase tracking-wide text-[var(--accent-ink)]">
           {draft.status}
         </span>
         <span className="text-xs text-[var(--muted)]">
@@ -92,7 +92,7 @@ function DraftPanel({
 
       <ValidationSummary draft={draft} />
 
-      <div className="thin-scrollbar max-h-80 overflow-y-auto whitespace-pre-wrap rounded-lg bg-black/30 p-3 text-sm text-[var(--foreground)]">
+      <div className="thin-scrollbar max-h-80 overflow-y-auto whitespace-pre-wrap rounded-lg bg-[var(--mint)] p-3 text-sm text-[var(--foreground)]">
         {draft.content}
       </div>
 
@@ -109,7 +109,7 @@ function DraftPanel({
         </details>
       )}
 
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-red-600">{error}</p>}
 
       {draft.status === "APPROVED" ? (
         <div className="flex items-center gap-2">
@@ -153,7 +153,7 @@ function DraftPanel({
                   onCleared();
                 })
               }
-              className="rounded-full border border-red-500/40 px-4 py-1.5 text-xs font-medium text-red-300 disabled:opacity-40"
+              className="rounded-full border border-red-500/40 px-4 py-1.5 text-xs font-medium text-red-600 disabled:opacity-40"
             >
               {busy === "reject" ? "Rejecting…" : "Reject"}
             </button>
@@ -245,7 +245,7 @@ function RecommendationCard({
             onClick={handleRemove}
             disabled={removing}
             title="Remove this recommendation"
-            className="rounded-full border border-[var(--border)] px-2.5 py-0.5 text-xs text-[var(--muted)] transition-colors hover:border-red-500/40 hover:text-red-300 disabled:opacity-40"
+            className="rounded-full border border-[var(--border)] px-2.5 py-0.5 text-xs text-[var(--muted)] transition-colors hover:border-red-500/40 hover:text-red-600 disabled:opacity-40"
           >
             {removing ? "Removing…" : "Remove"}
           </button>
@@ -258,7 +258,7 @@ function RecommendationCard({
           href={rec.source_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline underline-offset-2 hover:text-[var(--accent-via)]"
+          className="underline underline-offset-2 hover:text-[var(--accent-ink)]"
         >
           {rec.source}
         </a>
@@ -300,7 +300,7 @@ function RecommendationCard({
         </details>
       )}
 
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-red-600">{error}</p>}
 
       {!draft && (
         <button
@@ -384,7 +384,7 @@ export default function AdminPage() {
     <div className="mx-auto flex min-h-full max-w-4xl flex-col gap-8 px-6 py-16">
       <div className="flex flex-col gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-via)]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-ink)]">
             Private · Content Pipeline
           </p>
           <h1 className="text-2xl font-bold sm:text-3xl">Research &amp; Content Review</h1>
@@ -398,7 +398,7 @@ export default function AdminPage() {
           <button
             onClick={() => handleRunResearch()}
             disabled={runningResearch}
-            className="rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-white/30 disabled:opacity-40"
+            className="rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent-via)] disabled:opacity-40"
           >
             {runningResearch ? "Researching…" : "Profile Based Research"}
           </button>
@@ -428,7 +428,7 @@ export default function AdminPage() {
         </div>
       </div>
 
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className="text-sm text-red-600">{error}</p>}
 
       {loading && <p className="text-sm text-[var(--muted)]">Loading…</p>}
 

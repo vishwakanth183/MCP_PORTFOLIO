@@ -1,14 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0d0818;
-  --background-elevated: #140d24;
-  --foreground: #f5f3f8;
-  --muted: #a89fb8;
-  --border: rgba(245, 243, 248, 0.1);
-  --accent-from: #a855f7;
-  --accent-via: #8b5cf6;
-  --accent-to: #ec4899;
+  /* Light theme: white canvas, light-green (mint) surfaces, emerald accents.
+     --accent-ink is the accent shade dark enough for small text on white
+     (WCAG AA); the gradient stops are for fills/large text. */
+  --background: #ffffff;
+  --background-elevated: #ffffff;
+  --background-soft: #f4fbf7;
+  --foreground: #0f2e22;
+  --muted: #4f6359;
+  --border: rgba(15, 46, 34, 0.1);
+  --mint: #ecfdf5;
+  --mint-strong: #d1fae5;
+  --accent-from: #059669;
+  --accent-via: #10b981;
+  --accent-to: #65a30d;
+  --accent-ink: #047857;
+  --shadow-soft: 0 1px 2px rgba(15, 46, 34, 0.04), 0 4px 16px rgba(15, 46, 34, 0.05);
+  --shadow-lift: 0 2px 4px rgba(15, 46, 34, 0.05), 0 14px 32px rgba(5, 150, 105, 0.12);
 }
 
 @theme inline {
@@ -18,7 +27,9 @@
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, var(--mint) 0%, transparent 70%),
+    var(--background);
   color: var(--foreground);
   font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
 }
@@ -30,22 +41,190 @@ body {
     var(--accent-via),
     var(--accent-to)
   );
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: gradient-pan 6s ease-in-out infinite alternate;
 }
 
 .glow-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(90px);
-  opacity: 0.35;
+  filter: blur(80px);
+  opacity: 0.28;
   pointer-events: none;
+  animation: orb-float 14s ease-in-out infinite;
+}
+
+.glow-orb.orb-alt {
+  animation-duration: 18s;
+  animation-direction: alternate-reverse;
 }
 
 .card {
   background: var(--background-elevated);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+/* Primary CTA: gradient that slowly drifts, with a light sweep on hover. */
+.btn-primary {
+  background-image: linear-gradient(
+    100deg,
+    var(--accent-from),
+    var(--accent-via),
+    var(--accent-to),
+    var(--accent-from)
+  );
+  background-size: 300% 100%;
+  animation: gradient-pan 8s ease-in-out infinite alternate;
+  color: #fff;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes gradient-pan {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(24px, -18px) scale(1.08);
+  }
+}
+
+@keyframes avatar-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ring-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.avatar-float {
+  animation: avatar-float 5s ease-in-out infinite;
+}
+
+.avatar-ring {
+  border: 4px solid #fff;
+  animation: ring-pulse 2.8s ease-out infinite;
+}
+
+/* Hero entrance: children fade up in sequence on first paint. */
+.hero-stagger > * {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-stagger > :nth-child(1) { animation-delay: 0.05s; }
+.hero-stagger > :nth-child(2) { animation-delay: 0.12s; }
+.hero-stagger > :nth-child(3) { animation-delay: 0.19s; }
+.hero-stagger > :nth-child(4) { animation-delay: 0.26s; }
+.hero-stagger > :nth-child(5) { animation-delay: 0.33s; }
+.hero-stagger > :nth-child(6) { animation-delay: 0.4s; }
+.hero-stagger > :nth-child(7) { animation-delay: 0.47s; }
+.hero-stagger > :nth-child(8) { animation-delay: 0.54s; }
+
+/* Scroll reveal. Elements only start hidden once ScrollReveal has run and
+   tagged <html> with .js-reveal, so content is never hidden without JS. */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Loading placeholders while MCP data streams in. */
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.skeleton {
+  background-image: linear-gradient(
+    90deg,
+    var(--mint) 0%,
+    #f8fffb 50%,
+    var(--mint) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* Appears only if the skeleton is still up after a few seconds. */
+.slow-notice {
+  animation: fade-up 0.5s ease-out 3.5s both;
+}
+
+.msg-enter {
+  animation: fade-up 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes fade-slide-in {

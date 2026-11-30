@@ -15,11 +15,11 @@ export default function Nav({ initials }: { initials: string }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-white/75 backdrop-blur-md">
       <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4">
         <a
           href="#home"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[var(--accent-from)] via-[var(--accent-via)] to-[var(--accent-to)] text-sm font-semibold text-white"
+          className="btn-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold shadow-md shadow-emerald-600/20 transition-transform hover:rotate-6 hover:scale-110"
         >
           {initials}
         </a>
@@ -30,7 +30,7 @@ export default function Nav({ initials }: { initials: string }) {
             <li key={link.href} className="shrink-0">
               <a
                 href={link.href}
-                className="transition-colors hover:text-[var(--foreground)]"
+                className="relative transition-colors after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-[var(--accent-via)] after:transition-transform after:duration-300 hover:text-[var(--accent-ink)] hover:after:scale-x-100"
               >
                 {link.label}
               </a>
@@ -64,7 +64,7 @@ export default function Nav({ initials }: { initials: string }) {
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-lg px-2 py-2 transition-colors hover:bg-white/5 hover:text-[var(--foreground)]"
+                className="block rounded-lg px-2 py-2 transition-colors hover:bg-[var(--mint)] hover:text-[var(--accent-ink)]"
               >
                 {link.label}
               </a>

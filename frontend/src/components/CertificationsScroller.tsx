@@ -25,8 +25,8 @@ function CertCard({
   highlighted: boolean;
 }) {
   const className = highlighted
-    ? "relative flex w-56 shrink-0 snap-start flex-col gap-1 rounded-2xl bg-gradient-to-br from-[var(--accent-from)] via-[var(--accent-via)] to-[var(--accent-to)] p-4 shadow-lg shadow-[var(--accent-via)]/30 transition-transform hover:scale-[1.03]"
-    : "relative flex w-44 shrink-0 snap-start flex-col gap-1 rounded-2xl border border-[var(--border)] bg-white/5 p-4 transition-colors hover:border-[var(--accent-via)]";
+    ? "relative flex w-56 shrink-0 snap-start flex-col gap-1 rounded-2xl bg-gradient-to-br from-[var(--accent-from)] via-[var(--accent-via)] to-[var(--accent-to)] p-4 shadow-lg shadow-emerald-600/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-600/30"
+    : "relative flex w-44 shrink-0 snap-start flex-col gap-1 rounded-2xl border border-[var(--border)] bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent-via)] hover:shadow-md";
 
   const content = (
     <>
@@ -51,8 +51,8 @@ function CertCard({
       <p
         className={
           highlighted
-            ? "pr-4 text-[10px] font-semibold uppercase tracking-wide text-white/80"
-            : "pr-4 text-[10px] font-semibold uppercase tracking-wide text-[var(--accent-via)]"
+            ? "pr-4 text-[10px] font-semibold uppercase tracking-wide text-white/90"
+            : "pr-4 text-[10px] font-semibold uppercase tracking-wide text-[var(--accent-ink)]"
         }
       >
         {cert.issuer}
@@ -96,7 +96,7 @@ function ArrowButton({
       type="button"
       onClick={onClick}
       aria-label={`Scroll certifications ${direction}`}
-      className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-white/5 text-[var(--foreground)] transition-colors hover:border-[var(--accent-via)] hover:text-[var(--accent-via)] sm:flex"
+      className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-white text-[var(--foreground)] shadow-sm transition-all hover:scale-110 hover:border-[var(--accent-via)] hover:bg-[var(--mint)] hover:text-[var(--accent-ink)] sm:flex"
     >
       {direction === "left" ? (
         <svg viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor">
@@ -129,7 +129,7 @@ export default function CertificationsScroller({
       <ArrowButton direction="left" onClick={() => scrollBy(-320)} />
       <div
         ref={scrollerRef}
-        className="thin-scrollbar flex snap-x scroll-smooth gap-3 overflow-x-auto pb-3"
+        className="thin-scrollbar flex snap-x scroll-smooth gap-3 overflow-x-auto px-1 pb-3 pt-2"
       >
         {orderCertifications(certifications).map((c, i) => (
           <CertCard key={i} cert={c} highlighted={isHighlightedIssuer(c.issuer)} />
